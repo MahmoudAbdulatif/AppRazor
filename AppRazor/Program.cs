@@ -1,3 +1,6 @@
+using AppRazor.Data;
+using Microsoft.EntityFrameworkCore;
+
 namespace AppRazor
 {
     public class Program
@@ -5,6 +8,10 @@ namespace AppRazor
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+            builder.Services.AddDbContext<AppDbContext>(options
+                => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnections")));
+
 
             // Add services to the container.
             builder.Services.AddRazorPages().AddRazorRuntimeCompilation();
